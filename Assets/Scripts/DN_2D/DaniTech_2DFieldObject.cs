@@ -7,10 +7,10 @@ public class DaniTech_2DFieldObject : MonoBehaviour
     [SerializeField] private string _fieldObjectDataId;
     [SerializeField] private string _fieldObjectName;
 
-    public void InitFieldObjectInfoOnCreated(int instanceId, string fieldObjectDataId)
+    public virtual void InitFieldObjectInfoOnCreated(int instanceId, string fieldObjectDataId)
     {
         var fieldObjectData = DaniTechGameDataManager.Instance.GetDNFieldObjectData(fieldObjectDataId);
-        if (fieldObjectData == null) 
+        if (fieldObjectData == null)
         {
             Debug.LogWarning($"유효하지 않은 필드 오브젝트 데이터 입니다! {fieldObjectDataId}");
             return;
@@ -27,7 +27,7 @@ public class DaniTech_2DFieldObject : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("Player") == true)
+        if (collision.CompareTag("Player") == true)
         {
             // 플레이어와 충돌했을때 이제 GameManager에 아이템을 저장해준다던가 등등 처리
             // 필요에 따라 역할을 다하면 지우거나 비활성화 해주자 = 아래 둘 중 하나 사용
@@ -43,7 +43,7 @@ public class DaniTech_2DFieldObject : MonoBehaviour
             }
 
             // 채집과 드랍 1-1) 내가 상호작용한 필드 오브젝트가 채집물이거나 드랍아이템 유형인지 확인 (Enum으로 바꿔서 쓰면 더 좋다)
-            if(fieldObjectData.FieldObjectType == "Harvest"  ||  fieldObjectData.FieldObjectType == "DropItem")
+            if (fieldObjectData.FieldObjectType == "Harvest" || fieldObjectData.FieldObjectType == "DropItem")
             {
                 if (string.IsNullOrEmpty(fieldObjectData.DropItemDataId))
                 {
@@ -53,7 +53,7 @@ public class DaniTech_2DFieldObject : MonoBehaviour
 
                 // 채집과 드랍 1-2) 채집물이나 드랍이 맞으면 "아이템 정보를 찾아서" 인벤토리에 추가해주자
                 var itemData = DaniTechGameDataManager.Instance.GetDNItemData(fieldObjectData.DropItemDataId);
-                if(itemData == null)
+                if (itemData == null)
                 {
                     Debug.LogWarning($"유효하지 않은 아이템 데이터 입니다! {_fieldObjectDataId}");
                     return;
