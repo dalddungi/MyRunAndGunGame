@@ -12,9 +12,8 @@ public class DaniTech_2DPlatformBlock : DaniTech_2DFieldObject
     public override void InitFieldObjectInfoOnCreated(int instanceId, string dataId)
     {
         _platformInstanceId = instanceId;
-        _fieldObjectDataId = dataId;
+        var specData = DaniTechGameDataManager.Instance.GetDNFieldObjectData(GetFieldObjectDataId());
 
-        var specData = DaniTechGameDataManager.Instance.GetDNFieldObjectData(_fieldObjectDataId);
         if (specData != null)
         {
             InitializePlatformSpec(specData);
